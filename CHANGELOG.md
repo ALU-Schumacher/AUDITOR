@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - CI/CD: Add tests for Python 3.15 ([@dirksammel](https://github.com/dirksammel))
+- Docs: Add hint about UTC, add link to demo ([@dirksammel](https://github.com/dirksammel))
 
 ### Changed
 - Dependencies: Update actix-web from 4.15.0 to 4.20.0 ([@dirksammel](https://github.com/dirksammel))
