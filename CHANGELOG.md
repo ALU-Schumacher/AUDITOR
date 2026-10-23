@@ -26,10 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependencies: Update ruff from 0.16.10 to 0.17.5 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update rustls from 0.23.45 to 0.23.46 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update tokio from 1.53.1 to 1.54.1 ([@dirksammel](https://github.com/dirksammel))
+- Docs: Use HEPScore23 everywhere (also in shipped config examples) ([@dirksammel](https://github.com/dirksammel))
 - CI/CD: Ignore [RUSTSEC-2026-0258], has to be fixed by actix-http ([@dirksammel](https://github.com/dirksammel))
 - CI/CD: Pin some workflows to ubuntu-24.04 instead of ubuntu-latest ([@dirksammel](https://github.com/dirksammel))
 - CI/CD: Changes in .spec files due to Ubuntu 26.04 in ubuntu-latest ([@dirksammel](https://github.com/dirksammel))
-
 
 ### Removed
 
