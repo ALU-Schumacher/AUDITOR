@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependencies: Update ruff from 0.16.10 to 0.17.6 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update rustls from 0.23.45 to 0.23.46 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update serde_with from 3.24.0 to 3.25.0 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
+- Dependencies: Update sqlx from 0.8.6 to 0.9.1 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update tokio from 1.53.1 to 1.54.1 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update tracing-actix-web from 0.7.25 to 0.7.26 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - Dependencies: Update tracing-bunyan-formatter from 0.3.10 to 0.3.12 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))

@@ -6,6 +6,10 @@ weight = 3
 
 # From 0.11.2 to unreleased
 
+### Update to [sqlx 0.9.1](https://github.com/launchbadge/sqlx/blob/main/sqlx-cli/README.md)
+Use this command to update the sqlx-cli to 0.9.1
+- `cargo install --version=0.8.6 sqlx-cli --no-default-features --features postgres,rustls,sqlite`
+
 # From 0.11.1 to 0.11.2
 
 # From 0.11.0 to 0.11.1
