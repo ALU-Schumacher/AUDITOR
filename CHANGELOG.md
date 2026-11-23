@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependencies: Update parquet from 60.0.0 to 60.2.0 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - Dependencies: Update rand from 0.10.3 to 0.10.4 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - Dependencies: Update regex from 1.13.1 to 1.13.2 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
-- Dependencies: Update ruff from 0.16.10 to 0.17.5 ([@dirksammel](https://github.com/dirksammel))
+- Dependencies: Update ruff from 0.16.10 to 0.17.6 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update rustls from 0.23.45 to 0.23.46 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update serde_with from 3.24.0 to 3.25.0 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - Dependencies: Update tokio from 1.53.1 to 1.54.1 ([@dirksammel](https://github.com/dirksammel))
