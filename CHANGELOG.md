@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - CI/CD: Add tests for Python 3.15 ([@dirksammel](https://github.com/dirksammel))
 - Docs: Add hint about UTC, add link to demo ([@dirksammel](https://github.com/dirksammel))
+- AUDITOR: /metrics endpoint exposes wlcg metrics, generic metrics and grafana dashboards ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 
 ### Changed
 - AUDITOR: use distinct types for enforce_rbac and ignore_record_exists_error app data ([@raghuvar-vijay](https://github.com/raghuvar-vijay))

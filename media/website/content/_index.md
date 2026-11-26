@@ -201,6 +201,13 @@ AUDITORs configuration can be adapted with environment variables.
 | `AUDITOR_LOGGING__LOG_DIR`                                       | Path to the log directory. Creates a new directory if it is not present                                                |
 | `AUDITOR_LOGGING__LOG_FILE_SIZE`                                 | Size of the log file. Specify in MB. Default size is 1024 MB                                                           |
 | `AUDITOR_LOGGING__NUMBER_OF_ROTATED_BACKUPS`                     | Number of rotated backups of logs. 5 is default                                                                        |
+| `AUDITOR_METRICS__DATABASE__ENABLE_WLCG_METRICS`                 | Enables the WLCG hourly dashboard metrics. When `true`, the deprecated legacy record count metrics are skipped         |
+| `AUDITOR_METRICS__DATABASE__ENABLE_METRICS`                      | Enables the generic hourly dashboard metrics                                                                           |
+| `AUDITOR_METRICS__DATABASE__METRICS_DELAY`                  | Seconds to wait after an hour ends before aggregating it (applies to both dashboards)                                  |
+| `AUDITOR_METRICS__DATABASE__BENCHMARK_NAME`                      | Benchmark (score) name used for score-weighted metrics                                                                 |
+| `AUDITOR_METRICS__DATABASE__COMPONENT_NAME_CORES`                | Name of the component holding the number of cores                                                                      |
+| `AUDITOR_METRICS__DATABASE__COMPONENT_NAME_TOTAL_CPU`            | Name of the component holding total CPU time                                                                           |
+
 
 Use `docker run` to execute Auditor:
     
@@ -238,15 +245,12 @@ database:
   require_ssl: false
 metrics:
   database:
-    frequency: 30
-    metrics:
-      - RecordCount
-      - RecordCountPerSite
-      - RecordCountPerGroup
-      - RecordCountPerUser
-    meta_key_site: "site"
-    meta_key_group: "group"
-    meta_key_user: "user"
+    enable_metrics: false
+    enable_wlcg_metrics: true
+    metrics_delay: 360  #seconds delayed to gather jobs processed later in time
+    benchmark_name: hepscore23
+    component_name_cores: Cores
+    component_name_total_cpu: CPUTime
 log_level: info
 tls_config:
   use_tls: false
@@ -297,15 +301,12 @@ database:
   database_name: "auditor"
 metrics:
   database:
-    frequency: 30
-    metrics:
-      - RecordCount
-      - RecordCountPerSite
-      - RecordCountPerGroup
-      - RecordCountPerUser
-    meta_key_site: "site"
-    meta_key_group: "group"
-    meta_key_user: "user"
+    enable_metrics: false
+    enable_wlcg_metrics: true
+    wlcg_metrics_delay: 360  #seconds delayed to gather jobs processed later in time
+    benchmark_name: hepscore23
+    component_name_cores: Cores
+    component_name_total_cpu: CPUTime
 tls_config:
   use_tls: true
   ca_cert_path: "./auditor/certs/rootCA.pem"
@@ -392,12 +393,12 @@ database:
   database_name: "auditor"
 metrics:
   database:
-    frequency: 30
-    metrics:
-      - RecordCount
-      - RecordCountPerSite
-      - RecordCountPerGroup
-      - RecordCountPerUser
+    enable_metrics: false
+    enable_wlcg_metrics: true
+    wlcg_metrics_delay: 360  #seconds delayed to gather jobs processed later in time
+    benchmark_name: hepscore23
+    component_name_cores: Cores
+    component_name_total_cpu: CPUTime
 tls_config:
   use_tls: false
   ca_cert_path: "/path/rootCA.pem"
@@ -454,10 +455,78 @@ docker run -v <absolute-path-to-config>:/auditor/config.yaml aluschumacher/audit
 However, you should default to using environment variables for configuration when running Auditor using Docker.
 
 ## Metrics exporter for Prometheus
-
 Metrics for Prometheus are exposed via the `/metrics` endpoint.
 By default HTTP metrics are exported.
-In addition, database metrics are exported as well (optional).
+
+There are two types of metrics exposed. The wlcg metrics similar to the egi portal with `enable_wlcg_metrics` and generic metrics through `enable_metrics`. Both can also be enabled at the same time
+
+`enable_metrics` Enables the generic hourly dashboard.
+
+`enable_wlcg_metrics` Enables the WLCG hourly dashboard. When true, the deprecated legacy metrics are skipped.
+
+How hourly metrics work
+Each hour is aggregated once it is complete: records with stop_time. Latest hour that is complete, plus the grace period for late records using metrics_delay.
+
+```yaml
+metrics:
+  database:
+    enable_metrics: false
+    enable_wlcg_metrics: true
+    metrics_delay: 360  #seconds delayed to gather jobs processed later in time, max value: 2600
+    benchmark_name: hepscore23
+    component_name_cores: Cores
+    component_name_total_cpu: CPUTime
+```
+or
+
+```yaml
+metrics:
+  database:
+    enable_metrics: true
+    enable_wlcg_metrics: false
+    dashboard_excluded_meta_keys:
+      - "meta_key"
+    dashboard_excluded_components:
+      - "Component_1"
+      - "Component_2"
+```
+
+By default all the keys from meta and components from a record are exposed if `enable_metrics` set to true. Choose the ones to omit in the metrics by specifying in the `dashboard_excluded_meta_keys` and `dashboard_excluded_components`
+
+### WLCG dashboard metrics
+
+Enabled with enable_wlcg_metrics. All are gauges with the labels site, user, submithost, group and infrastructure.
+
+| Metric                    | Calculation                                          |
+| ------------------------- | ---------------------------------------------------- |
+| `auditor_core_hours`      | Σ(cores × runtime) / 3600                            |
+| `auditor_score_hours`     | Σ(cores × score × runtime) / 3600 (wall-clock work)  |
+| `auditor_cpu_hours`       | Σ(total CPU time) / 3600                             |
+| `auditor_cpu_score_hours` | Σ(total CPU time × score) / 3600 (CPU work)          |
+| `auditor_records`         | Number of records stopped in the hour                |
+
+
+### Grafana dashboards
+
+From v0.11.3, the grafana dashboards will work in conjunction with `enable_metrics` and `enable_wlcg_metrics` metrics.
+
+Since the AUDITOR exposes the metrics through `metrics` endpoint, this can be added to the prometheus.yml file to enable the scraping of AUDITOR metrics by the prometheus.
+
+```yaml
+scrape_configs:
+  - job_name: auditor
+    metrics_path: /metrics
+    scrape_interval: 60s
+    static_configs:
+      - targets: ['localhost':8000']
+```
+
+There are two dashboard json files attached to the dashboard folder in the AUDITOR repo (metrics-dashboard.json and wlcg-metrics-dashboard.json). Depending on metrics enabled in the config, these json files can be imported in the grafana and link it to the prometheus as data source.
+
+
+
+### Deprecated metrics
+
 These include the current number of records in the database, as a well as the number of records per site, group and user.
 Specify the correct meta key namespace as configured in your records.
 Database metrics export can be configured in the configuration:
@@ -482,6 +551,7 @@ How often the database metrics are computed is defined by the `frequency` config
 Note that computing the database metrics is a potentially expensive operation.
 Therefore it is advised to monitor the performance of Auditor when working with databases with a large number of records.
 The frequency setting should be somewhat in accordance with the Prometheus scraping interval.
+
 
 ## Compiling from source
 
