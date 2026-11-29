@@ -327,6 +327,16 @@ fn construct_record(
     config: &Settings,
 ) -> Result<Option<RecordAdd>> {
     let job_id = map[JOBID].extract_string()?;
+
+    // Skip jobs with missing start/end time (e.g. incomplete accounting DB data)
+    if !map.contains_key(START) || !map.contains_key(END) {
+        tracing::warn!(
+            "Job {} has no start or end time. This job will be ignored.",
+            job_id
+        );
+        return Ok(None);
+    }
+
     let site = if let Some(site) = identify_site(map) {
         site
     } else {
