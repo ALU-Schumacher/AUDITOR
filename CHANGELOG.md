@@ -17,9 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [RUSTSEC-2026-0410]: Update zstd-sys from 2.1.0+zstd.1.5.7 to 2.1.2+zstd.1.5.7 ([@dirksammel](https://github.com/dirksammel))
 
 ### Added
+- AUDITOR: /metrics endpoint exposes wlcg metrics and generic metrics ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
+- AUDITOR: Add grafana dashboard json files for wlcg metrics and generic metrics to AUDITOR repo ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - CI/CD: Add tests for Python 3.15 ([@dirksammel](https://github.com/dirksammel))
 - Docs: Add hint about UTC, add link to demo ([@dirksammel](https://github.com/dirksammel))
-- AUDITOR: /metrics endpoint exposes wlcg metrics, generic metrics and grafana dashboards ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 
 ### Changed
 - AUDITOR: use distinct types for enforce_rbac and ignore_record_exists_error app data ([@raghuvar-vijay](https://github.com/raghuvar-vijay))

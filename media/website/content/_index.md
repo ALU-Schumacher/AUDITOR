@@ -473,7 +473,7 @@ metrics:
     enable_metrics: false
     enable_wlcg_metrics: true
     metrics_delay: 360  #seconds delayed to gather jobs processed later in time, max value: 2600
-    benchmark_name: hepscore23
+    benchmark_name: HEPScore23
     component_name_cores: Cores
     component_name_total_cpu: CPUTime
 ```
