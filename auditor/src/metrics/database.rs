@@ -263,13 +263,13 @@ impl DatabaseMetricsWatcher {
         if !c.metrics.is_empty() {
             tracing::warn!(
                 "The database metrics RecordCount, RecordCountPerSite, RecordCountPerGroup \
-                 and RecordCountPerUser are deprecated and have moved to `enable_wlcg_metrics`. \
-                 Please set `enable_wlcg_metrics = true` instead."
+                 and RecordCountPerUser are deprecated. \
+                 Please use `enable_wlcg_metrics = true` or `enable_metrics = true` instead."
             );
             if c.enable_wlcg_metrics {
                 tracing::warn!(
-                    "`enable_wlcg_metrics` is true: RecordCount, RecordCountPerSite, \
-                     RecordCountPerGroup and RecordCountPerUser are skipped."
+                    "`enable_wlcg_metrics` is set to true. The old metrics (RecordCount, RecordCountPerSite, RecordCountPerGroup \
+                 and RecordCountPerUser) are deprecated."
                 );
             }
         }

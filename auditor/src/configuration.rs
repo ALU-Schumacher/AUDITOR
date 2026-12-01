@@ -344,7 +344,7 @@ fn default_dashboard_excluded_components() -> Vec<String> {
 }
 
 fn default_benchmark_name() -> String {
-    "HEPscore23".to_string()
+    "HEPScore23".to_string()
 }
 
 fn default_meta_key_site() -> Option<String> {
