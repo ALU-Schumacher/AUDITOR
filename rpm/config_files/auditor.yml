@@ -16,12 +16,8 @@
 #   require_ssl: false
 # metrics:
 #   database:
-#     frequency: 30
-#     metrics:
-#       - RecordCount
-#       - RecordCountPerSite
-#       - RecordCountPerGroup
-#       - RecordCountPerUser
+#     enable_metrics: false
+#     enable_wlcg_metrics: false # See the documentation to configure
 # log_level: info
 # tls_config:
 #   use_tls: false
