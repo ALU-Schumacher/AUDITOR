@@ -122,6 +122,16 @@
                 </div>
                 
                 
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://alu-schumacher.github.io/AUDITOR//edge/#important"><small>- Important</small></a>
+                </div>
+                
+                <div class="toc-item-child">
+                    <a class="subtext" href="https://alu-schumacher.github.io/AUDITOR//edge/#auditor-demo"><small>- Auditor Demo</small></a>
+                </div>
+                
+                
+                
                 <div class="toc-item">
                     <a class="subtext" href="https://alu-schumacher.github.io/AUDITOR//edge/#running-auditor">Running Auditor</a>
                 </div>
@@ -293,6 +303,10 @@ Auditor ingests accounting data provided by so-called <em>collectors</em>, store
 </p>
 <p>Overview of the AUDITOR ecosystem. AUDITOR accepts records from collectors, stores them in a PostgreSQL
 database and offers these records to plugins which take an action based on the records.</p>
+<h2 id="important">Important</h2>
+<p>Auditor uses UTC timestamps (e.g. the <code>start_time</code> and <code>stop_time</code> of a record are in UTC). Please keep this in mind when comparing data with other systems.</p>
+<h2 id="auditor-demo">Auditor Demo</h2>
+<p>A tutorial for Auditor can be found here: <a rel="external" href="https://github.com/ALU-Schumacher/auditor-demo">https://github.com/ALU-Schumacher/auditor-demo</a></p>
 <h1 id="running-auditor">Running Auditor</h1>
 <p>Auditor can be run by compiling the source from the repository or by running a pre-built docker container.
 Both methods require that the PostgreSQL database is installed and migrated beforehand.</p>
