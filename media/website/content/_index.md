@@ -248,7 +248,7 @@ metrics:
     enable_metrics: false
     enable_wlcg_metrics: true
     metrics_delay: 360  #seconds delayed to gather jobs processed later in time
-    benchmark_name: hepscore23
+    benchmark_name: HEPScore23
     component_name_cores: Cores
     component_name_total_cpu: CPUTime
 log_level: info
@@ -304,7 +304,7 @@ metrics:
     enable_metrics: false
     enable_wlcg_metrics: true
     wlcg_metrics_delay: 360  #seconds delayed to gather jobs processed later in time
-    benchmark_name: hepscore23
+    benchmark_name: HEPScore23
     component_name_cores: Cores
     component_name_total_cpu: CPUTime
 tls_config:
@@ -396,7 +396,7 @@ metrics:
     enable_metrics: false
     enable_wlcg_metrics: true
     wlcg_metrics_delay: 360  #seconds delayed to gather jobs processed later in time
-    benchmark_name: hepscore23
+    benchmark_name: HEPScore23
     component_name_cores: Cores
     component_name_total_cpu: CPUTime
 tls_config:
