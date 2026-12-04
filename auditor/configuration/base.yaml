@@ -8,12 +8,12 @@ database:
   database_name: "auditor"
 metrics:
   database:
-    enable_metrics: true
-    enable_wlcg_metrics: false
-    metrics_delay: 360  #seconds delayed to gather jobs processed later in time, max value: 2600
-    benchmark_name: HEPScore23
-    component_name_cores: Cores
-    component_name_total_cpu: CPUTime
+    frequency: 30
+    metrics:
+      - RecordCount
+      - RecordCountPerSite
+      - RecordCountPerGroup
+      - RecordCountPerUser
 tls_config:
   use_tls: false
   ca_cert_path: "/path/rootCA.pem"

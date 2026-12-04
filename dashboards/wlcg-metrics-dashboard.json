@@ -18,14 +18,14 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": 3,
+  "id": 6,
   "links": [],
   "liveNow": false,
   "panels": [
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -105,10 +105,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_core_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -1h\n  )\n)",
+          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_core_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -$agg\n  )\n)",
           "instant": false,
           "interval": "$agg",
           "legendFormat": "__auto",
@@ -122,7 +122,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -202,10 +202,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_score_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -1h\n  )\n)",
+          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_score_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -$agg\n  )\n)",
           "instant": false,
           "interval": "$agg",
           "legendFormat": "__auto",
@@ -219,7 +219,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -299,10 +299,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_cpu_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -1h\n  )\n)",
+          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_cpu_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -$agg\n  )\n)",
           "instant": false,
           "interval": "$agg",
           "legendFormat": "__auto",
@@ -316,7 +316,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -396,10 +396,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_cpu_score_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -1h\n  )\n)",
+          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_cpu_score_hours{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$agg] offset -$agg\n  )\n)",
           "instant": false,
           "interval": "$agg",
           "legendFormat": "__auto",
@@ -413,7 +413,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -493,11 +493,11 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_records{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$__range] offset -1h\n  )\n)",
+          "expr": "sum by (${groupby:raw}) (\n  sum_over_time(\n    auditor_records{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$__range] offset -$agg\n  )\n)",
           "instant": false,
           "interval": "$agg",
           "legendFormat": "__auto",
@@ -512,7 +512,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -564,7 +564,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -583,7 +583,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -645,7 +645,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -660,7 +660,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -676,7 +676,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -692,7 +692,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -708,11 +708,11 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "d6466d33-4251-4c0f-9d8c-391c68ca843c"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(\n  sum_over_time(\n    auditor_jobs{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$__range]\n  )\n)",
+          "expr": "sum(\n  sum_over_time(\n    auditor_records{\n      site=~\"$site\",\n      user=~\"$user\",\n      submithost=~\"$submithost\",\n      group=~\"$group\",\n      infrastructure=~\"$infrastructure\"\n    }[$__range]\n  )\n)",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -754,7 +754,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -806,7 +806,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "num_records_database",
@@ -820,11 +820,29 @@
       "type": "stat"
     }
   ],
-  "refresh": "",
+  "refresh": false,
   "schemaVersion": 39,
   "tags": [],
   "templating": {
     "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "prometheus",
+          "value": "e092417b-2db6-4873-8d36-41b9c3a62fb8"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Data source",
+        "multi": false,
+        "name": "datasource",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
       {
         "current": {
           "selected": false,
@@ -837,7 +855,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+          "uid": "${datasource}"
         },
         "definition": "label_values(auditor_cpu_hours,site)",
         "hide": 0,
@@ -916,7 +934,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+          "uid": "${datasource}"
         },
         "definition": "label_values(auditor_cpu_hours,user)",
         "hide": 0,
@@ -948,7 +966,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+          "uid": "${datasource}"
         },
         "definition": "label_values(auditor_cpu_hours,submithost)",
         "hide": 0,
@@ -969,7 +987,7 @@
       },
       {
         "current": {
-          "selected": false,
+          "selected": true,
           "text": "1h",
           "value": "1h"
         },
@@ -988,14 +1006,9 @@
             "selected": false,
             "text": "1d",
             "value": "1d"
-          },
-          {
-            "selected": false,
-            "text": "7d",
-            "value": "7d"
           }
         ],
-        "query": "1h,1d,7d",
+        "query": "1h,1d",
         "queryValue": "",
         "skipUrlSync": false,
         "type": "custom"
@@ -1012,7 +1025,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+          "uid": "${datasource}"
         },
         "definition": "label_values(auditor_cpu_hours,infrastructure)",
         "hide": 0,
@@ -1043,7 +1056,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "fbe90952-dbeb-45db-a0e3-5437b3b14510"
+          "uid": "${datasource}"
         },
         "definition": "label_values(auditor_cpu_hours,group)",
         "hide": 0,
@@ -1065,13 +1078,13 @@
     ]
   },
   "time": {
-    "from": "now-3h",
+    "from": "now-7d",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "utc",
   "title": "wlcg_dashboard",
   "uid": "ef2afb23-a845-4609-bf8a-16a264452515",
-  "version": 32,
+  "version": 4,
   "weekStart": ""
 }
