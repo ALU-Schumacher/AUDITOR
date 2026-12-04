@@ -107,3 +107,10 @@ jobs:
     if: "startsWith(github.ref, 'refs/tags/')"
     needs: release-pyauditor
     uses: ./.github/workflows/release_python_packages.yml
+
+  rust-rpms:
+    uses: ./.github/workflows/rpm-build.yml
+    
+  rpm-to-deb:
+    needs: rust-rpms
+    uses: ./.github/workflows/rpm_to_deb.yml
