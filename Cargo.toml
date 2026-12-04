@@ -42,7 +42,7 @@ num-traits = "0.2.19"
 once_cell = "1.21.4"
 parquet = "60.2.0"
 prometheus = "0.14.0"
-prometheus-http-query = { version = "0.8.0", default-features = false }
+prometheus-http-query = { version = "0.10.1", default-features = false }
 pyo3 = { version = "0.29.2", features = ["chrono", "extension-module", "anyhow"] }
 pyo3-async-runtimes = { version = "0.29.0", features = ["attributes", "tokio-runtime"] }
 quickcheck = "1.1.0"
