@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - AUDITOR: use distinct types for enforce_rbac and ignore_record_exists_error app data ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - AUDITOR: Support SEC1-encoded ECC private keys in TLS configuration ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - Slurm: Skip jobs that doesn't have a start or stop time ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
+- Kubernetes: Fix timing condition on record collection ([@rkleinem](https://github.com/rkleinem))
 - Dependencies: Update actix-web from 4.15.0 to 4.20.0 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update anyhow from 1.0.104 to 1.0.105 ([@raghuvar-vijay](https://github.com/raghuvar-vijay))
 - Dependencies: Update arrow from 60.0.0 to 60.2.0 ([@dirksammel](https://github.com/dirksammel)), ([@raghuvar-vijay](https://github.com/raghuvar-vijay))

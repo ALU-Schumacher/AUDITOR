@@ -51,19 +51,22 @@ where
                     break;
                 }
             };
-            let now = Utc::now();
             tokio::select! {
                 records = collector.list_records(&lastcheck) => {
                     if let Err(e) = records {
                         tracing::error!("Cannot retrieve from Kubernetes: {}", e);
                         continue
                     };
-                    if let Err(e) = database.insert_many(&records.unwrap()).await {
+                    let records = records.unwrap();
+                    tracing::info!("Got {} records.", records.len());
+                    if let Err(e) = database.insert_many(&records).await {
                         tracing::error!("{}", e);
                         shutdown_tx.send(()).expect("Shutdown channel lost");
                         break
                     };
-                    if let Err(e) = database.set_lastcheck(now).await {
+
+                    let new_lastcheck = std::cmp::max(lastcheck, records.iter().map(|r| r.stop_time).max().flatten());
+                    if let Err(e) = database.set_lastcheck(new_lastcheck.unwrap()).await {
                         tracing::error!("{}", e);
                         shutdown_tx.send(()).expect("Shutdown channel lost");
                         break
