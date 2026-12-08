@@ -4,7 +4,9 @@ description = "Migration Guide"
 weight = 3
 +++
 
-# From 0.11.2 to unreleased
+# From 0.11.3 to unreleased
+
+# From 0.11.2 to 0.11.3
 
 ### Update to [sqlx 0.9.1](https://github.com/launchbadge/sqlx/blob/main/sqlx-cli/README.md)
 Use this command to update the sqlx-cli to 0.9.1

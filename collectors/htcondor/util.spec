@@ -1,5 +1,5 @@
 Name: auditor_htcondor_collector
-Version: 0.11.2
+Version: 0.11.3
 Release: 1
 Summary: AUDITOR collector for aggregating data from the HTCondor batch system
 License: BSD-2-Clause-Patent
@@ -73,6 +73,8 @@ fi
 %dir %attr(0750 auditor-htcondor-collector auditor) /var/lib/auditor_htcondor_collector
 
 %changelog
+* Tue Dec 08 2026 Raghuvar Vijayakumar <raghuvar.vijayakumar@physik.uni-freiburg.de> - 0.11.3
+  - Release v0.11.3 - see https://github.com/ALU-Schumacher/AUDITOR/blob/main/CHANGELOG.md for changes
 * Fri Oct 09 2026 Raghuvar Vijayakumar <raghuvar.vijayakumar@physik.uni-freiburg.de> - 0.11.2
   - Release v0.11.2 - see https://github.com/ALU-Schumacher/AUDITOR/blob/main/CHANGELOG.md for changes
 * Mon Sep 14 2026 Raghuvar Vijayakumar <raghuvar.vijayakumar@physik.uni-freiburg.de> - 0.11.1

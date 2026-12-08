@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Breaking changes
 
 ### Security
+
+### Added
+
+### Changed
+
+### Removed
+
+## [0.11.3] 2026-12-08
+
+### Breaking changes
+
+### Security
 - [RUSTSEC-2026-0381]: Update webpki-roots from 1.0.9 to 1.0.10 ([@dirksammel](https://github.com/dirksammel))
 - [RUSTSEC-2026-0382]: Update rustls-webpki from 0.103.15 to 0.103.16 ([@dirksammel](https://github.com/dirksammel))
 - [RUSTSEC-2026-0383]: Update webpki-root-certs from 1.0.9 to 1.0.10 ([@dirksammel](https://github.com/dirksammel))
@@ -1196,7 +1208,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
-[Unreleased]: https://github.com/alu-schumacher/AUDITOR/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/alu-schumacher/AUDITOR/compare/v0.11.3...HEAD
 [0.0.1]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.0.1
 [0.0.2]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.0.2
 [0.0.3]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.0.3
@@ -1226,3 +1238,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.11.0]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.11.0
 [0.11.1]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.11.1
 [0.11.2]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.11.2
+[0.11.3]: https://github.com/alu-schumacher/AUDITOR/releases/tag/v0.11.3
