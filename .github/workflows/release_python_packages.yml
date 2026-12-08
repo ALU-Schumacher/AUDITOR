@@ -47,36 +47,22 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: plugins/apel/dist/*
-    
 
   publish-apel-plugin-rpm:
-    needs: publish-apel-plugin-pip
     runs-on: ubuntu-latest
-    container: almalinux:9
     defaults:
       run:
         working-directory: ./plugins/apel
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
-      - name: Install dependencies
-        run: |
-          dnf install -y epel-release dnf-plugins-core
-          dnf config-manager --set-enabled crb
-          dnf install -y python3-pip rpm-build python3-virtualenv
-          dnf groupinstall -y "Development Tools"
-          pip install --upgrade pip
-          pip install uv rpmvenv
       - name: Build RPM
         run: |
-          uv pip compile pyproject.toml -o requirements.txt
-          echo "." >> requirements.txt
-          cat requirements.txt
-          QA_SKIP_BUILD_ROOT=1 rpmvenv --verbose rpm_config.json
+          rpmbuild -bb util.spec --build-in-place
       - name: Publish to GitHub
         uses: softprops/action-gh-release@v3
         with:
-          files: plugins/apel/*rpm
+          files: /home/runner/rpmbuild/RPMS/x86_64/auditor_apel_plugin*.rpm
 
   build-htcondor-collector-py:
     runs-on: ubuntu-latest
@@ -121,36 +107,22 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: collectors/htcondor/dist/*
-    
 
   publish-htcondor-collector-rpm:
-    needs: publish-htcondor-collector-pip
     runs-on: ubuntu-latest
-    container: almalinux:9
     defaults:
       run:
         working-directory: ./collectors/htcondor
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
-      - name: Install dependencies
-        run: |
-          dnf install -y epel-release dnf-plugins-core
-          dnf config-manager --set-enabled crb
-          dnf install -y python3-pip rpm-build python3-virtualenv
-          dnf groupinstall -y "Development Tools"
-          pip install --upgrade pip
-          pip install uv rpmvenv
       - name: Build RPM
         run: |
-          uv pip compile pyproject.toml -o requirements.txt
-          echo "." >> requirements.txt
-          cat requirements.txt
-          QA_SKIP_BUILD_ROOT=1 rpmvenv --verbose rpm_config.json
+          rpmbuild -bb util.spec --build-in-place
       - name: Publish to GitHub
         uses: softprops/action-gh-release@v3
         with:
-          files: collectors/htcondor/*rpm
+          files: /home/runner/rpmbuild/RPMS/x86_64/auditor_htcondor_collector*.rpm
 
   build-utilization-plugin-py:
     runs-on: ubuntu-latest
@@ -195,10 +167,8 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: plugins/utilization_tool/dist/*
-    
 
   publish-utilization-plugin-rpm:
-    needs: publish-utilization-plugin-pip
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -209,7 +179,6 @@ jobs:
       - name: Build RPM
         run: |
           rpmbuild -bb util.spec --build-in-place
-
       - name: Publish to GitHub
         uses: softprops/action-gh-release@v3
         with:
