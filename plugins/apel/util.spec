@@ -1,5 +1,5 @@
 Name: auditor_apel_plugin
-Version: 0.11.2
+Version: 0.11.3
 Release: 1
 Summary: AUDITOR plugin for sending accounting data to APEL
 License: BSD-2-Clause-Patent
@@ -73,6 +73,8 @@ fi
 %dir %attr(0750 auditor-apel-plugin auditor) /var/lib/auditor_apel_plugin
 
 %changelog
+* Tue Dec 08 2026 Raghuvar Vijayakumar <raghuvar.vijayakumar@physik.uni-freiburg.de> - 0.11.3
+  - Release v0.11.3 - see https://github.com/ALU-Schumacher/AUDITOR/blob/main/CHANGELOG.md for changes
 * Fri Oct 09 2026 Raghuvar Vijayakumar <raghuvar.vijayakumar@physik.uni-freiburg.de> - 0.11.2
   - Release v0.11.2 - see https://github.com/ALU-Schumacher/AUDITOR/blob/main/CHANGELOG.md for changes
 * Mon Sep 14 2026 Raghuvar Vijayakumar <raghuvar.vijayakumar@physik.uni-freiburg.de> - 0.11.1
