@@ -1,0 +1,30 @@
+name: rpm-to-deb
+
+on:
+  workflow_call:
+
+jobs:
+  auditor-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download auditor rpm
+        uses: actions/download-artifact@v8
+        with:
+          name: auditor
+
+      - name: Install alien
+        run: sudo apt update && sudo apt install alien
+
+      - name: Convert rpm to deb
+        run: sudo alien --scripts --to-deb auditor*.rpm
+
+      - name: Test deb
+        run: |
+          sudo apt-get update && sudo apt-get install ./auditor*.deb
+          auditor
+
+      - name: Upload auditor deb
+        uses: actions/upload-artifact@v7
+        with:
+          path: auditor*.deb
+          name: auditor-deb
