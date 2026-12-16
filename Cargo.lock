@@ -1013,9 +1013,9 @@ checksum = "7b02b629252fe8ef6460461409564e2c21d0c8e77e0944f3d189ff06c4e932ad"
 
 [[package]]
 name = "casbin"
-version = "2.20.0"
+version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c53f7476c2d0d9cd7ccc88c16ffc5c7889a0497b3462b10b12b5329adde69665"
+checksum = "b2d22369a5bc50d9d6ce73f8e5c9e4b0f530dfa9254f5182d612cd384b8555cc"
 dependencies = [
  "async-trait",
  "fixedbitset",

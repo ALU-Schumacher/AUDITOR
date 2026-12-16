@@ -23,7 +23,7 @@ async-stream = "0.3.6"
 auditor = { path = "./auditor", version = "0.11.3", default-features = false }
 auditor-client = { path = "./auditor-client", version = "0.11.3" }
 bincode = "1.3.3"
-casbin = "2.20.0"
+casbin = "3.0.0"
 chrono = { version = "0.4.45", default-features = false, features = ["serde"] }
 claim = { version = "0.8.0", package = "claims" }
 color-eyre = "0.6.5"
