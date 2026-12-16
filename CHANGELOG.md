@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Licenses: Allow BSD-2-Clause ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update crate-ci/typos from 1.52.2 to 1.53.0 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update cryptography from 50.0.2 to 51.0.1 ([@dirksammel](https://github.com/dirksammel))
+- Dependencies: Update tarides/changelog-check-action from 4 to 5 ([@dirksammel](https://github.com/dirksammel)
 
 ### Removed
 

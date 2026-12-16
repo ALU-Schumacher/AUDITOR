@@ -5,9 +5,9 @@ on:
 
 jobs:
   check-changelog:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Check CHANGELOG.md
-        uses: tarides/changelog-check-action@v4
+        uses: tarides/changelog-check-action@v5
         with:
           changelog: CHANGELOG.md
