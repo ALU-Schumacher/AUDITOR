@@ -34,7 +34,7 @@ csv = "1.4.0"
 fake = { version = "5.1.0", features = ["chrono"] }
 futures = "0.3.34"
 futures-util = "0.3.34"
-itertools = "0.15.0"
+itertools = "0.16.0"
 jiff = "0.2.35"
 k8s-openapi = "0.29.0"
 kube = "5.2.0"
