@@ -17,30 +17,36 @@ Auditor: Accounting toolchain.
 
 %pre
 # On install
-if [ "$1" -eq 1 ]; then
+if [ "$1" = "1" ] || [ "$1" = "install" ]; then
   getent group %{user} || groupadd --system %{user}
   getent passwd %{user} || useradd --system --no-create-home --gid %{user} --shell /sbin/nologin %{user}
 fi
 
 %post
 # On install
-if [ "$1" -eq 1 ]; then
-  systemctl --no-reload preset %{name}
+if [ "$1" = "1" ] || { [ "$1" = "configure" ] && [ -z "$2" ]; }; then
+  if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+      systemctl --no-reload preset %{name}
+  fi
 fi
 # On update
-if [ "$1" -eq 2 ]; then
-  systemctl set-property %{name} Markers=+needs-restart
+if [ "$1" = "2" ] || { [ "$1" = "configure" ] && [ -n "$2" ]; }; then
+  if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+      systemctl set-property %{name} Markers=+needs-restart
+  fi
 fi
 
 %preun
 # On uninstall
-if [ "$1" -eq 0 ]; then
-  systemctl --no-reload disable --now --no-warn %{name}
+if [ "$1" = "0" ] || [ "$1" = "remove" ]; then
+  if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+      systemctl --no-reload disable --now --no-warn %{name}
+  fi
 fi
 
 %postun
 # On uninstall
-if [ "$1" -eq 0 ]; then
+if [ "$1" = "0" ] || [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
   # Remove empty folders
   rmdir %{sharedir}/migrations || true
   rmdir %{sharedir} || true
