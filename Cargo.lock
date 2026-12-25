@@ -699,7 +699,7 @@ dependencies = [
  "fake",
  "futures",
  "futures-util",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "num-traits",
  "once_cell",
  "parquet",
@@ -749,7 +749,7 @@ dependencies = [
  "criterion-macro",
  "fake",
  "futures",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "once_cell",
  "rand",
  "rand_distr",
@@ -832,7 +832,7 @@ dependencies = [
  "color-eyre",
  "config",
  "fake",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "once_cell",
  "regex",
  "serde",
@@ -2588,9 +2588,9 @@ dependencies = [
 
 [[package]]
 name = "itertools"
-version = "0.15.0"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
 dependencies = [
  "either",
 ]
