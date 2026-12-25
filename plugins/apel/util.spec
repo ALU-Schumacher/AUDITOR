@@ -43,8 +43,13 @@ install -m 0644 configs/auditor_apel_plugin_template.yml %{buildroot}/etc/audito
 
 %post
 if [ "$1" -ge 1 ]; then
-    /usr/libexec/%{name}/bootstrap-venv.sh %{version}
-    systemctl --no-reload preset auditor_apel_plugin
+  systemctl --no-reload preset auditor_apel_plugin
+fi
+
+%posttrans
+if [ "$1" -ge 1 ]; then
+  /usr/libexec/%{name}/bootstrap-venv.sh %{version}
+  systemctl try-restart auditor_apel_plugin >/dev/null 2>&1 || :
 fi
 
 %preun

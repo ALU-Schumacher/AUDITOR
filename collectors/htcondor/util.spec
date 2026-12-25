@@ -43,8 +43,13 @@ install -m 0644 configs/auditor_htcondor_collector_template.yml %{buildroot}/etc
 
 %post
 if [ "$1" -ge 1 ]; then
-    /usr/libexec/%{name}/bootstrap-venv.sh %{version}
-    systemctl --no-reload preset auditor_htcondor_collector
+  systemctl --no-reload preset auditor_htcondor_collector
+fi
+
+%posttrans
+if [ "$1" -ge 1 ]; then
+  /usr/libexec/%{name}/bootstrap-venv.sh %{version}
+  systemctl try-restart auditor_htcondor_collector >/dev/null 2>&1 || :
 fi
 
 %preun

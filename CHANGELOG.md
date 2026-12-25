@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependencies: Update cryptography from 50.0.2 to 51.0.1 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update ruff from 0.17.6 to 0.17.8 ([@dirksammel](https://github.com/dirksammel))
 - Dependencies: Update tarides/changelog-check-action from 4 to 5 ([@dirksammel](https://github.com/dirksammel)
+- CI/CD: Changes in python RPMs to fix upgrading process ([@dirksammel](https://github.com/dirksammel))
 
 ### Removed
 
